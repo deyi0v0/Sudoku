@@ -20,19 +20,21 @@ class SudokuBoard:
         return cls(grid)
 
     def is_valid(self, row: int, col: int, val: int) -> bool:
-        # Check row
-        if val in self.grid[row]:
-            return False
+        # Check row (excluding current cell)
+        for c in range(9):
+            if c != col and self.grid[row][c] == val:
+                return False
         
-        # Check column
-        if any(self.grid[r][col] == val for r in range(9)):
-            return False
+        # Check column (excluding current cell)
+        for r in range(9):
+            if r != row and self.grid[r][col] == val:
+                return False
         
-        # Check 3x3 square
-        start_row, start_col = 3 * (row // 3), 3 * (col // 3)
-        for r in range(start_row, start_row + 3):
-            for c in range(start_col, start_col + 3):
-                if self.grid[r][c] == val:
+        # Check 3x3 box (excluding current cell)
+        sr, sc = 3 * (row // 3), 3 * (col // 3)
+        for r in range(sr, sr + 3):
+            for c in range(sc, sc + 3):
+                if (r != row or c != col) and self.grid[r][c] == val:
                     return False
         
         return True
